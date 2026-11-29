@@ -359,8 +359,41 @@ p { line-height: 1.65; }
 .case-header .intro { max-width: 40rem; color: var(--muted); font-size: 1.12rem; }
 .case-figure { margin-bottom: 2.6rem; }
 .case-figure > .project-art { aspect-ratio: 2.45; }
-.case-figure .spring-print { width: 26%; left: 19%; }
-.case-figure .spring-print-copy { width: 33%; }
+.spring-cover {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  align-items: stretch;
+  gap: clamp(.5rem, 1.25vw, 1rem);
+  padding: clamp(.5rem, 1.25vw, 1rem);
+  background: #bbc8c4;
+}
+.spring-cover-display {
+  aspect-ratio: 1.5;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 57%;
+}
+.spring-cover-details {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: clamp(.5rem, 1.25vw, 1rem);
+}
+.spring-cover-poster {
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  object-position: 65% 43%;
+}
+.spring-cover-note {
+  align-content: center;
+  padding: .68em .85em .76em;
+  border: 1px solid #c7bfa9;
+  background: #f2edd9;
+  color: #253e57;
+  font: 400 clamp(1.25rem, 3.1vw, 2.7rem)/1.1 var(--serif);
+  letter-spacing: -.035em;
+}
+.spring-cover-note em { color: inherit; }
 .case-figure .valentine-cover { width: 27%; left: 15%; }
 .case-figure .catalogue-cover, .case-figure .catalogue-inside { width: 26%; }
 .case-figure .catalogue-cover { left: 23%; }
@@ -389,9 +422,48 @@ p { line-height: 1.65; }
 .gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.2rem; }
 .gallery-grid figure { min-width: 0; }
 .gallery-grid img { background: var(--paper); }
-.gallery-grid figcaption { margin-top: .6rem; color: var(--muted); font-size: .9rem; line-height: 1.5; }
+.gallery-grid figcaption, .spring-gallery-caption { margin-top: .6rem; color: var(--muted); font-size: .9rem; line-height: 1.5; }
 .gallery-grid.spring-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.spring-gallery img { aspect-ratio: 3 / 2; object-fit: cover; }
+.spring-gallery img { aspect-ratio: 4 / 3; object-fit: cover; }
+.spring-gallery-display { object-position: center 57%; }
+.spring-carousel { min-width: 0; }
+.spring-carousel-track {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-behavior: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+}
+.spring-carousel-track img {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+}
+.spring-carousel-pinboard { object-position: center top; }
+.spring-carousel-track:focus-visible, .spring-carousel-controls button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.spring-carousel-controls:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .45rem .8rem;
+  margin-top: .8rem;
+}
+.spring-carousel-controls button {
+  min-height: 2.75rem;
+  padding: .45rem .95rem;
+  background: transparent;
+  font-family: inherit;
+  cursor: pointer;
+}
+.spring-carousel-controls button[aria-disabled="true"] {
+  color: var(--muted);
+  opacity: .65;
+  cursor: default;
+}
+.spring-carousel-count { color: var(--muted); font-size: .85rem; font-variant-numeric: tabular-nums; }
 .gdc-caption { margin-top: .65rem; color: var(--muted); font-size: .875rem; line-height: 1.55; }
 .gdc-caption strong { color: var(--text); }
 .gdc-caption a:hover { color: var(--accent); }
@@ -452,13 +524,14 @@ p { line-height: 1.65; }
   .case-header { padding-block: 1.5rem; }
   .case-figure { margin-bottom: 1.8rem; }
   .case-figure > .project-art { aspect-ratio: 1.65; }
-  .case-figure .spring-print { width: 35%; left: 12%; }
-  .case-figure .spring-print-copy { width: 43%; }
+  .spring-cover { grid-template-columns: 1fr; }
+  .spring-cover-details { grid-template: auto / minmax(0, 1fr) minmax(0, 1fr); }
+  .spring-cover-poster { aspect-ratio: 1.4; }
   .case-figure .valentine-cover { width: 40%; left: 11%; }
   .case-figure .catalogue-cover, .case-figure .catalogue-inside { width: 39%; }
   .case-figure .catalogue-cover { left: 15%; }
   .gallery-grid, .gallery-grid.spring-gallery { grid-template-columns: 1fr; }
-  .gallery-grid img { max-width: 34rem; }
+  .gallery-grid:not(.spring-gallery) img { max-width: 34rem; }
   .gdc-gallery-grid, .gdc-recap { grid-template-columns: 1fr; }
 }
 @media (max-width: 25rem) {
