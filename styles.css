@@ -114,13 +114,13 @@ p { line-height: 1.65; }
   color: var(--muted);
   font-size: 1.05rem;
 }
-.hero-actions, .case-actions {
+.hero-actions, .case-actions, .contact-actions {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 1rem 1.45rem;
-  margin-top: 1.85rem;
 }
+.hero-actions, .case-actions { margin-top: 1.85rem; }
 .button {
   display: inline-flex;
   align-items: center;
