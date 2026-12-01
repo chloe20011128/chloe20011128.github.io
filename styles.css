@@ -422,21 +422,22 @@ p { line-height: 1.65; }
 .gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.2rem; }
 .gallery-grid figure { min-width: 0; }
 .gallery-grid img { background: var(--paper); }
-.gallery-grid figcaption, .spring-gallery-caption { margin-top: .6rem; color: var(--muted); font-size: .9rem; line-height: 1.5; }
-.gallery-grid.spring-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.gallery-grid figcaption, .spring-gallery figcaption { margin-top: .6rem; color: var(--muted); font-size: .9rem; line-height: 1.5; }
+.spring-gallery { max-width: 56rem; margin-inline: auto; }
 .spring-gallery img { aspect-ratio: 4 / 3; object-fit: cover; }
 .spring-gallery-display { object-position: center 57%; }
-.spring-carousel { min-width: 0; }
 .spring-carousel-track {
   display: flex;
+  margin-top: 1.2rem;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-behavior: auto;
   scroll-snap-type: x mandatory;
   scrollbar-width: thin;
 }
-.spring-carousel-track img {
+.spring-carousel-track figure {
   flex: 0 0 100%;
+  min-width: 0;
   scroll-snap-align: start;
 }
 .spring-carousel-pinboard { object-position: center top; }
@@ -530,8 +531,8 @@ p { line-height: 1.65; }
   .case-figure .valentine-cover { width: 40%; left: 11%; }
   .case-figure .catalogue-cover, .case-figure .catalogue-inside { width: 39%; }
   .case-figure .catalogue-cover { left: 15%; }
-  .gallery-grid, .gallery-grid.spring-gallery { grid-template-columns: 1fr; }
-  .gallery-grid:not(.spring-gallery) img { max-width: 34rem; }
+  .gallery-grid { grid-template-columns: 1fr; }
+  .gallery-grid img { max-width: 34rem; }
   .gdc-gallery-grid, .gdc-recap { grid-template-columns: 1fr; }
 }
 @media (max-width: 25rem) {

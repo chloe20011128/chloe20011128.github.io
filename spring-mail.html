@@ -7,7 +7,7 @@
   <meta name="description" content="A campaign concept and office activation by Chloe Wu at Blue Focus.">
   <title>Spring Mail | Chloe Wu</title>
   <link rel="icon" href="assets/icon.png">
-  <link rel="stylesheet" href="styles.css?v=20261129-2">
+  <link rel="stylesheet" href="styles.css?v=20261201-2">
   <script src="spring-gallery.js" defer></script>
 </head>
 <body>
@@ -57,26 +57,30 @@
         <div><dt class="overline">Format</dt><dd>Print, digital and in-office activation</dd></div>
       </dl>
     </div>
-    <section class="case-gallery" id="project-samples" aria-labelledby="spring-samples">
+    <section class="case-gallery spring-gallery" id="project-samples" aria-labelledby="spring-samples">
       <h2 id="spring-samples">From postcard to installation</h2>
-      <div class="gallery-grid spring-gallery">
+      <div class="spring-carousel-track" id="spring-gallery-photos" role="region" aria-label="Spring Mail photo gallery" tabindex="0">
         <figure>
           <img class="spring-gallery-display" src="assets/spring-display.jpg" width="1600" height="1600" alt="The completed Spring Mail display with a postbox, rows of postcards and a table for writing" loading="lazy">
           <figcaption>The finished office installation.</figcaption>
         </figure>
-        <div class="spring-carousel">
-          <div class="spring-carousel-track" id="spring-postcard-photos" role="region" aria-labelledby="spring-gallery-caption" tabindex="0">
-            <img src="assets/spring-postcards-print.jpg" width="1600" height="1600" alt="Four Spring Mail postcard designs laid out on a desk" loading="lazy">
-            <img src="assets/spring-postcards-artwork.jpg" width="1600" height="1600" alt="Hand-drawn Blue Focus artwork pinned to the display board" loading="lazy">
-            <img class="spring-carousel-pinboard" src="assets/spring-pinboard-photo.jpg" width="1600" height="1600" alt="An instant photograph from the installation pinned to the office display board" loading="lazy">
-          </div>
-          <p class="spring-gallery-caption" id="spring-gallery-caption">Printed postcards and participant artwork.</p>
-          <div class="spring-carousel-controls" hidden>
-            <button class="button button-secondary" type="button" aria-label="Previous gallery photo" aria-controls="spring-postcard-photos">Previous</button>
-            <span class="spring-carousel-count" role="status"></span>
-            <button class="button button-secondary" type="button" aria-label="Next gallery photo" aria-controls="spring-postcard-photos">Next</button>
-          </div>
-        </div>
+        <figure>
+          <img src="assets/spring-postcards-print.jpg" width="1600" height="1600" alt="Four Spring Mail postcard designs laid out on a desk" loading="lazy">
+          <figcaption>Printed postcards and participant artwork.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/spring-postcards-artwork.jpg" width="1600" height="1600" alt="Hand-drawn Blue Focus artwork pinned to the display board" loading="lazy">
+          <figcaption>Hand-drawn Blue Focus artwork.</figcaption>
+        </figure>
+        <figure>
+          <img class="spring-carousel-pinboard" src="assets/spring-pinboard-photo.jpg" width="1600" height="1600" alt="An instant photograph from the installation pinned to the office display board" loading="lazy">
+          <figcaption>A photo from the office display board.</figcaption>
+        </figure>
+      </div>
+      <div class="spring-carousel-controls" hidden>
+        <button class="button button-secondary" type="button" aria-label="Previous gallery photo" aria-controls="spring-gallery-photos">Previous</button>
+        <span class="spring-carousel-count" role="status"></span>
+        <button class="button button-secondary" type="button" aria-label="Next gallery photo" aria-controls="spring-gallery-photos">Next</button>
       </div>
     </section>
     <nav class="case-bottom" aria-label="More projects">
